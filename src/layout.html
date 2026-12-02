@@ -8,7 +8,7 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="../assets/photos/community-outreach-2-1200.jpg">
+<meta property="og:image" content="../assets/photos/outreach-banner-1200.jpg">
 <meta name="theme-color" content="#002B6A">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="{{other_lang}}" href="{{other_href}}">
@@ -22,8 +22,8 @@
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="index.html" aria-label="{{site_name}} – {{nav_home}}">
-      <span class="brand-mark" aria-hidden="true">V</span>
-      <span class="brand-name">Vinyasvastha<small>Trust</small></span>
+      <img class="brand-mark" src="../assets/logo-mark.svg" alt="" width="54" height="40">
+      <span class="brand-name">Vinyasvastha Trust<small>{{motto}}</small></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">{{menu}}</button>
     <nav id="site-nav" class="site-nav" aria-label="{{menu}}">
@@ -44,8 +44,8 @@
   <div class="wrap footer-grid">
     <div>
       <a class="brand brand-light" href="index.html">
-        <span class="brand-mark" aria-hidden="true">V</span>
-        <span class="brand-name">Vinyasvastha<small>Trust</small></span>
+        <img class="brand-mark" src="../assets/logo-mark.svg" alt="" width="54" height="40">
+        <span class="brand-name">Vinyasvastha Trust<small>{{motto}}</small></span>
       </a>
       <p class="footer-about">{{footer_about}}</p>
     </div>
@@ -72,6 +72,7 @@
       <ul>
         <li>{{footer_location}}</li>
         <li><a href="mailto:{{email}}">{{email}}</a></li>
+        <li><a href="https://wa.me/{{whatsapp}}" rel="noopener">{{whatsapp_label}}</a><br><small>{{whatsapp_note}}</small></li>
         <li><a href="https://www.facebook.com/vinyas.trust/" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/in/vinyasvastha-929b83435/" rel="noopener">LinkedIn</a></li>
         <li>{{footer_site1}}: <a href="https://vinyasvastha.github.io" rel="noopener">vinyasvastha.github.io</a></li>
       </ul>
@@ -86,6 +87,7 @@
 <dialog class="lightbox" aria-label="{{nav_gallery}}">
   <button class="lightbox-close" type="button">{{close}} ✕</button>
   <div class="lightbox-body"></div>
+  <div class="lightbox-nav"><button class="lightbox-prev" type="button" aria-label="{{prev}}">‹</button><span class="lightbox-count" aria-live="polite"></span><button class="lightbox-next" type="button" aria-label="{{next}}">›</button></div>
 </dialog>
 <script src="../assets/site.js" defer></script>
 </body>

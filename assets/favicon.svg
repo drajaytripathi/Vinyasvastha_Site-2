@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#002B6A"/><text x="32" y="44" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#ffcd58" text-anchor="middle">V</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 930 700" role="img" aria-label="Vinyasvastha Trust">
+  <rect x="0" y="70" width="930" height="700" rx="120" fill="#fff"/>
+  <g stroke="#1d1d1b" stroke-linecap="butt" fill="none">
+    <path d="M88 200 L462 642" stroke-width="22"/>
+    <path d="M836 200 L462 642" stroke-width="10"/>
+    <path d="M52 198 H132 M790 198 H874" stroke-width="7"/>
+    <path d="M186 296 V612" stroke-width="10"/>
+    <path d="M148 613 H224" stroke-width="7"/>
+    <path d="M300 250 Q318 300 372 344" stroke-width="9" stroke-linecap="round"/>
+    <path d="M433 352 V606" stroke-width="7"/>
+  </g>
+  <circle cx="394" cy="303" r="17" fill="#1d1d1b"/>
+  <text x="468" y="652" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-size="400" fill="#1d1d1b">S</text>
+  <g transform="translate(272 206)">
+    <polygon fill="#f2cf1d" stroke="#9c8300" stroke-width="2" points="0,-36 7,-17 22,-29 19,-10 36,-8 22,4 32,19 13,17 9,36 0,22 -9,36 -13,17 -32,19 -22,4 -36,-8 -19,-10 -22,-29 -7,-17"/>
+    <circle r="13" fill="#f2cf1d" stroke="#9c8300" stroke-width="2"/>
+    <circle r="6" fill="#3b2f00"/>
+  </g>
+</svg>
