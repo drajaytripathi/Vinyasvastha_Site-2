@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-page="{{page}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../assets/photos/community-outreach-2-1200.jpg">
+<meta name="theme-color" content="#002B6A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="{{other_lang}}" href="{{other_href}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Mukta:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html" aria-label="{{site_name}} – {{nav_home}}">
+      <span class="brand-mark" aria-hidden="true">V</span>
+      <span class="brand-name">Vinyasvastha<small>Trust</small></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">{{menu}}</button>
+    <nav id="site-nav" class="site-nav" aria-label="{{menu}}">
+      <ul>
+{{nav}}
+      </ul>
+      <a class="lang" href="{{other_href}}" hreflang="{{other_lang}}" lang="{{other_lang}}" aria-label="{{lang_switch_label}}">{{lang_switch}}</a>
+      <a class="btn btn-gold" href="support.html"{{support_current}}>{{nav_support}}</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{content}}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="index.html">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-name">Vinyasvastha<small>Trust</small></span>
+      </a>
+      <p class="footer-about">{{footer_about}}</p>
+    </div>
+    <div>
+      <h2>{{footer_explore}}</h2>
+      <ul>
+        <li><a href="programmes.html">{{nav_programmes}}</a></li>
+        <li><a href="gallery.html">{{nav_gallery}}</a></li>
+        <li><a href="apps.html">{{nav_apps}}</a></li>
+        <li><a href="news.html">{{nav_news}}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>{{footer_trust}}</h2>
+      <ul>
+        <li><a href="about.html">{{nav_about}}</a></li>
+        <li><a href="trustees.html">{{nav_trustees}}</a></li>
+        <li><a href="support.html">{{nav_support}}</a></li>
+        <li><a href="contact.html">{{nav_contact}}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>{{footer_connect}}</h2>
+      <ul>
+        <li>{{footer_location}}</li>
+        <li><a href="mailto:{{email}}">{{email}}</a></li>
+        <li><a href="https://www.facebook.com/vinyas.trust/" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/in/vinyasvastha-929b83435/" rel="noopener">LinkedIn</a></li>
+        <li>{{footer_site1}}: <a href="https://vinyasvastha.github.io" rel="noopener">vinyasvastha.github.io</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>{{footer_rights}}</span>
+    <a class="lang" href="{{other_href}}" hreflang="{{other_lang}}" lang="{{other_lang}}">{{lang_switch}}</a>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="{{nav_gallery}}">
+  <button class="lightbox-close" type="button">{{close}} ✕</button>
+  <div class="lightbox-body"></div>
+</dialog>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
