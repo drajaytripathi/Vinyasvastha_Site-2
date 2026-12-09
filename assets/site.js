@@ -1,4 +1,4 @@
-// Vinyasvastha Site 2 – menu, home slideshow, video, photo viewer and contact form
+// Vinyasvastha Site 2 – menu, home slideshow, video players, photo viewer and contact form
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -44,16 +44,62 @@
     if (reduce) stop(); else play();
   }
 
-  // Home video: plays muted while on screen, pauses when scrolled away.
-  var fv = document.querySelector("video[data-autoplay]");
-  if (fv && !reduce && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { var p = fv.play(); if (p && p.catch) p.catch(function () {}); }
-        else fv.pause();
-      });
-    }, { threshold: 0.4 }).observe(fv);
-  }
+  // Video players: the main video plays muted while on screen (home page only),
+  // the row of video cards below it loads a video into the player, arrows scroll the row.
+  document.querySelectorAll(".vplayer").forEach(function (vp) {
+    var main = vp.querySelector(".vp-main");
+    var sound = vp.querySelector(".vp-sound");
+    var title = vp.querySelector(".vp-title");
+    var text = vp.querySelector(".vp-text");
+    var cards = Array.prototype.slice.call(vp.querySelectorAll(".vcard"));
+    var track = vp.querySelector(".vrow-track");
+    var prev = vp.querySelector(".vrow-prev");
+    var next = vp.querySelector(".vrow-next");
+    var at = 0;
+    var setSound = function () {
+      sound.textContent = main.muted ? sound.getAttribute("data-on") : sound.getAttribute("data-off");
+      sound.setAttribute("aria-pressed", main.muted ? "false" : "true");
+    };
+    var load = function (k, autoplay) {
+      at = (k + cards.length) % cards.length;
+      var c = cards[at];
+      main.src = c.getAttribute("data-src");
+      main.poster = c.getAttribute("data-poster");
+      main.setAttribute("aria-label", c.getAttribute("data-title"));
+      title.textContent = c.getAttribute("data-title");
+      text.textContent = c.getAttribute("data-text");
+      cards.forEach(function (x, i) { x.setAttribute("aria-pressed", i === at ? "true" : "false"); });
+      if (autoplay) { var p = main.play(); if (p && p.catch) p.catch(function () {}); }
+    };
+    cards.forEach(function (c, k) {
+      c.addEventListener("click", function () { load(k, true); });
+    });
+    // When one video ends, the next one starts.
+    main.addEventListener("ended", function () { load(at + 1, true); });
+    sound.addEventListener("click", function () {
+      main.muted = !main.muted; setSound();
+      if (!main.muted && main.paused) { var p = main.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+    main.addEventListener("volumechange", setSound);
+    setSound();
+    var arrows = function () {
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+    };
+    prev.addEventListener("click", function () { track.scrollBy({ left: -track.clientWidth * 0.8 }); });
+    next.addEventListener("click", function () { track.scrollBy({ left: track.clientWidth * 0.8 }); });
+    track.addEventListener("scroll", arrows, { passive: true });
+    window.addEventListener("resize", arrows);
+    arrows();
+    if (main.hasAttribute("data-autoplay") && !reduce && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { var p = main.play(); if (p && p.catch) p.catch(function () {}); }
+          else main.pause();
+        });
+      }, { threshold: 0.4 }).observe(main);
+    }
+  });
 
   // Photo viewer: any element with data-full opens the large picture, with previous / next.
   var box = document.querySelector(".lightbox");
