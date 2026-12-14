@@ -336,3 +336,4 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .bb-pc { display: grid; gap: 24px; }
 @media (max-width: 900px) { .bb-shots { grid-template-columns: 1fr; } .bb-phones { max-width: 520px; margin: 0 auto; width: 100%; } }
 @media (max-width: 420px) { .slide-dot { width: 24px; } .slide-arrow { width: 32px; height: 32px; } .slide-pause { padding: 0 10px; } }
+@media (prefers-reduced-motion: reduce) { .hero-slide, .hero-slide.is-active { transition: none; } }

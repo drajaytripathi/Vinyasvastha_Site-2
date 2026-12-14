@@ -12,7 +12,7 @@
     });
   }
 
-  // Home slideshow: slow cross-fade every 6 seconds, with dots and a pause button.
+  // Home slideshow: starts on its own, changes every 5 seconds, with arrows, dots and a pause button.
   var hero = document.querySelector(".hero-slides");
   if (hero) {
     var slides = hero.querySelectorAll(".hero-slide");
@@ -33,7 +33,7 @@
     };
     var play = function () {
       clearInterval(timer);
-      timer = setInterval(function () { show(at + 1); }, 6000);
+      timer = setInterval(function () { show(at + 1); }, 5000);
       pause.textContent = pause.getAttribute("data-pause");
       pause.setAttribute("aria-pressed", "false");
     };
@@ -43,7 +43,7 @@
     });
     hero.querySelector(".slide-prev").addEventListener("click", function () { show(at - 1); if (timer) play(); });
     hero.querySelector(".slide-next").addEventListener("click", function () { show(at + 1); if (timer) play(); });
-    if (reduce) stop(); else play();
+    play();
   }
 
   // Video players: the main video plays muted while on screen (home page only),
