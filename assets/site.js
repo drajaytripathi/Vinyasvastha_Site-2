@@ -15,7 +15,7 @@
   // Home slideshow: slow cross-fade every 6 seconds, with dots and a pause button.
   var hero = document.querySelector(".hero-slides");
   if (hero) {
-    var slides = hero.querySelectorAll(".hero-photo");
+    var slides = hero.querySelectorAll(".hero-slide");
     var dots = hero.querySelectorAll(".slide-dot");
     var pause = hero.querySelector(".slide-pause");
     var at = 0, timer = null;
@@ -41,6 +41,8 @@
     dots.forEach(function (d, k) {
       d.addEventListener("click", function () { show(k); if (timer) play(); });
     });
+    hero.querySelector(".slide-prev").addEventListener("click", function () { show(at - 1); if (timer) play(); });
+    hero.querySelector(".slide-next").addEventListener("click", function () { show(at + 1); if (timer) play(); });
     if (reduce) stop(); else play();
   }
 
