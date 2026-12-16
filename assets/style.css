@@ -357,3 +357,6 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .facts-list { list-style: none; padding: 0; margin: 0 0 20px; }
 .facts-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .facts-list strong { color: var(--navy); }
+/* app screenshots in the digital tools cards: show the top of the phone screen */
+.card .frame.app-shot { aspect-ratio: 3 / 4; background: var(--sand); }
+.card .frame.app-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
