@@ -12,6 +12,23 @@
     });
   }
 
+  // Programmes dropdown: the arrow button opens and closes the list; Escape or a click elsewhere closes it.
+  document.querySelectorAll(".sub-toggle").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      btn.setAttribute("aria-expanded", btn.getAttribute("aria-expanded") === "true" ? "false" : "true");
+    });
+  });
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll('.sub-toggle[aria-expanded="true"]').forEach(function (btn) {
+      if (!btn.parentNode.contains(e.target)) btn.setAttribute("aria-expanded", "false");
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") document.querySelectorAll('.sub-toggle[aria-expanded="true"]').forEach(function (btn) {
+      btn.setAttribute("aria-expanded", "false"); btn.focus();
+    });
+  });
+
   // Home slideshow: starts on its own, changes every 5 seconds, with arrows, dots and a pause button.
   var hero = document.querySelector(".hero-slides");
   if (hero) {

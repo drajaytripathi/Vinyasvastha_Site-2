@@ -17,6 +17,10 @@ LANGS = ["en", "hi"]
 MENU = [("index", "nav_home"), ("about", "nav_about"), ("programmes", "nav_programmes"),
         ("gallery", "nav_gallery"), ("apps", "nav_apps"), ("news", "nav_news"),
         ("contact", "nav_contact")]
+SUB = [("programmes", "sub_all"), ("program-legal", "prog_legal"),
+       ("program-migrant-education", "prog_migrant"), ("program-career", "prog_career"),
+       ("program-drug", "prog_drug"), ("program-nutrition", "prog_nutrition"),
+       ("program-posh", "prog_posh"), ("program-pocso", "prog_pocso")]
 META = re.compile(r"<!--\s*(\w+):\s*(.*?)\s*-->")
 
 
@@ -35,9 +39,17 @@ def build():
             meta = dict(META.findall(text[:600]))
             body = META.sub("", text, count=len(meta)).strip()
             current = ' aria-current="page"'
-            nav = "\n".join(
-                f'<li><a href="{p}.html"{current if p == page else ""}>{s[k]}</a></li>'
-                for p, k in MENU)
+            items = []
+            for p, k in MENU:
+                if p == "programmes":
+                    sub = "".join(f'<li><a href="{q}.html"{current if q == page else ""}>{s[j]}</a></li>' for q, j in SUB)
+                    on = current if page in dict(SUB) else ""
+                    items.append(f'<li class="has-sub"><a href="{p}.html"{on}>{s[k]}</a>'
+                                 f'<button class="sub-toggle" type="button" aria-expanded="false" aria-label="{s["sub_label"]}">▾</button>'
+                                 f'<ul class="sub">{sub}</ul></li>')
+                else:
+                    items.append(f'<li><a href="{p}.html"{current if p == page else ""}>{s[k]}</a></li>')
+            nav = "\n".join(items)
             values = dict(s)
             values.update(
                 lang=lang, page=page, title=meta.get("title", s["site_name"]),
