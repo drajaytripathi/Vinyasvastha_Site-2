@@ -366,3 +366,9 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 
 /* Who we are: one text size, justified */
 .who-text p { text-align: justify; hyphens: auto; }
+
+/* App demo videos (Our Apps page) */
+.app-side { display: grid; gap: 18px; align-content: start; }
+.app-video { margin: 0; }
+.app-video video { display: block; width: min(100%, 300px); height: auto; margin-inline: auto; border-radius: var(--radius); background: var(--navy); box-shadow: var(--shadow); }
+.app-video figcaption { text-align: center; font-size: .9rem; color: var(--muted); margin-top: 8px; }
