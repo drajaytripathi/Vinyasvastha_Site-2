@@ -415,3 +415,8 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .bank-box dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
 .bank-box dt { font-weight: 600; color: var(--muted); }
 .bank-box dd { margin: 0; font-weight: 600; }
+.feat-wrap { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 16px; align-items: start; }
+.feat-video { margin: 0; }
+.feat-video video { display: block; width: 100%; height: auto; border-radius: var(--radius); background: var(--navy); }
+.feat-video figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; text-align: center; }
+@media (max-width: 820px) { .feat-wrap { grid-template-columns: 1fr; } .feat-video video { max-width: 320px; margin-inline: auto; } }
