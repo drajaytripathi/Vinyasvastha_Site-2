@@ -15,12 +15,13 @@ SRC = ROOT / "src"
 LANGS = ["en", "hi"]
 # Menu order: (page, strings key). Trustees and Support are linked elsewhere.
 MENU = [("index", "nav_home"), ("about", "nav_about"), ("programmes", "nav_programmes"),
-        ("gallery", "nav_gallery"), ("apps", "nav_apps"), ("news", "nav_news"),
+        ("trainings", "nav_trainings"), ("gallery", "nav_gallery"), ("apps", "nav_apps"), ("news", "nav_news"),
         ("contact", "nav_contact")]
 SUB = [("programmes", "sub_all"), ("program-legal", "prog_legal"),
        ("program-migrant-education", "prog_migrant"), ("program-career", "prog_career"),
-       ("program-drug", "prog_drug"), ("program-nutrition", "prog_nutrition"),
-       ("program-posh", "prog_posh"), ("program-pocso", "prog_pocso")]
+       ("program-drug", "prog_drug"), ("program-nutrition", "prog_nutrition")]
+TRAIN = [("program-posh", "prog_posh"), ("program-pocso", "prog_pocso")]
+DROPS = {"programmes": ("programmes", SUB), "trainings": ("program-posh", TRAIN)}
 META = re.compile(r"<!--\s*(\w+):\s*(.*?)\s*-->")
 
 
@@ -41,10 +42,11 @@ def build():
             current = ' aria-current="page"'
             items = []
             for p, k in MENU:
-                if p == "programmes":
-                    sub = "".join(f'<li><a href="{q}.html"{current if q == page else ""}>{s[j]}</a></li>' for q, j in SUB)
-                    on = current if page in dict(SUB) else ""
-                    items.append(f'<li class="has-sub"><a href="{p}.html"{on}>{s[k]}</a>'
+                if p in DROPS:
+                    top, group = DROPS[p]
+                    sub = "".join(f'<li><a href="{q}.html"{current if q == page else ""}>{s[j]}</a></li>' for q, j in group)
+                    on = current if page in dict(group) else ""
+                    items.append(f'<li class="has-sub"><a href="{top}.html"{on}>{s[k]}</a>'
                                  f'<button class="sub-toggle" type="button" aria-expanded="false" aria-label="{s["sub_label"]}">▾</button>'
                                  f'<ul class="sub">{sub}</ul></li>')
                 else:

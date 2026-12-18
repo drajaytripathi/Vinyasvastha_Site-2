@@ -7,6 +7,7 @@
     "nav_home": "Home",
     "nav_about": "About",
     "nav_programmes": "Programmes",
+    "nav_trainings": "Trainings",
     "nav_gallery": "Gallery",
     "nav_apps": "Our Apps",
     "nav_news": "News",
@@ -42,8 +43,8 @@
     "prog_career": "Career Counselling for Young Students",
     "prog_drug": "Drug Abuse Awareness",
     "prog_nutrition": "Nutritional Awareness among Communities",
-    "prog_posh": "POSH TTT Certification Programme",
-    "prog_pocso": "POCSO TTT Certification for Community Workers"
+    "prog_posh": "POSH Certification Programme",
+    "prog_pocso": "POCSO Certification for Community Workers"
   },
   "hi": {
     "site_name": "Vinyasvastha Trust",
@@ -53,6 +54,7 @@
     "nav_home": "मुखपृष्ठ",
     "nav_about": "हमारे बारे में",
     "nav_programmes": "कार्यक्रम",
+    "nav_trainings": "प्रशिक्षण",
     "nav_gallery": "गैलरी",
     "nav_apps": "हमारे ऐप",
     "nav_news": "समाचार",
@@ -88,7 +90,7 @@
     "prog_career": "विद्यार्थियों के लिए करियर परामर्श",
     "prog_drug": "नशा जागरूकता",
     "prog_nutrition": "समुदायों में पोषण जागरूकता",
-    "prog_posh": "POSH TTT प्रमाणन कार्यक्रम",
-    "prog_pocso": "सामुदायिक कार्यकर्ताओं के लिए POCSO TTT प्रमाणन"
+    "prog_posh": "POSH प्रमाणन कार्यक्रम",
+    "prog_pocso": "सामुदायिक कार्यकर्ताओं के लिए POCSO प्रमाणन"
   }
 }

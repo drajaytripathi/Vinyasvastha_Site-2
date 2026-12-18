@@ -363,3 +363,6 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 /* donation QR card on the Donate page */
 .frame.donate-qr { display: block; max-width: 260px; margin: 6px 0 4px; aspect-ratio: auto; border: 1px solid var(--line); background: #fff; padding: 0; cursor: zoom-in; }
 .frame.donate-qr img { width: 100%; height: auto; display: block; }
+
+/* Who we are: one text size, justified */
+.who-text p { text-align: justify; hyphens: auto; }
