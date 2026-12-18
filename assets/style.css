@@ -410,3 +410,8 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .pc-count { min-width: 64px; text-align: center; font-weight: 600; color: var(--navy); }
 @media (max-width: 620px) { .pc-stage { aspect-ratio: 4 / 5; } }
 @media (prefers-reduced-motion: reduce) { .pc-slide, .pc-slide.is-active { transition: none; } }
+.bank-box { background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: var(--radius); padding: 16px 18px; margin: 18px 0; }
+.bank-box h3 { margin: 0 0 10px; font-size: 1.15rem; }
+.bank-box dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.bank-box dt { font-weight: 600; color: var(--muted); }
+.bank-box dd { margin: 0; font-weight: 600; }
