@@ -63,6 +63,36 @@
     play();
   }
 
+  // Photo carousels (Legal Awareness page): change every 4 seconds, with arrows, a counter and a pause button.
+  document.querySelectorAll(".photo-carousel").forEach(function (pc) {
+    var items = pc.querySelectorAll(".pc-slide");
+    var count = pc.querySelector(".pc-count");
+    var pause = pc.querySelector(".pc-pause");
+    var at = 0, timer = null;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var show = function (n) {
+      items[at].classList.remove("is-active");
+      at = (n + items.length) % items.length;
+      items[at].classList.add("is-active");
+      count.textContent = (at + 1) + " / " + items.length;
+    };
+    var stop = function () {
+      clearInterval(timer); timer = null;
+      pause.textContent = pause.getAttribute("data-play");
+      pause.setAttribute("aria-pressed", "true");
+    };
+    var play = function () {
+      clearInterval(timer);
+      timer = setInterval(function () { show(at + 1); }, 4000);
+      pause.textContent = pause.getAttribute("data-pause");
+      pause.setAttribute("aria-pressed", "false");
+    };
+    pause.addEventListener("click", function () { if (timer) stop(); else play(); });
+    pc.querySelector(".pc-prev").addEventListener("click", function () { show(at - 1); if (timer) play(); });
+    pc.querySelector(".pc-next").addEventListener("click", function () { show(at + 1); if (timer) play(); });
+    if (reduce) stop(); else play();
+  });
+
   // Video players: the main video plays muted while on screen (home page only),
   // the row of video cards below it loads a video into the player, arrows scroll the row.
   document.querySelectorAll(".vplayer").forEach(function (vp) {
