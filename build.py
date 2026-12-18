@@ -19,7 +19,8 @@ MENU = [("index", "nav_home"), ("about", "nav_about"), ("programmes", "nav_progr
         ("contact", "nav_contact")]
 SUB = [("programmes", "sub_all"), ("program-legal", "prog_legal"),
        ("program-migrant-education", "prog_migrant"), ("program-career", "prog_career"),
-       ("program-drug", "prog_drug"), ("program-nutrition", "prog_nutrition")]
+       ("program-drug", "prog_drug"), ("program-nutrition", "prog_nutrition"),
+       ("program-schemes", "prog_schemes")]
 TRAIN = [("program-posh", "prog_posh"), ("program-pocso", "prog_pocso")]
 DROPS = {"programmes": ("programmes", SUB), "trainings": ("program-posh", TRAIN)}
 META = re.compile(r"<!--\s*(\w+):\s*(.*?)\s*-->")
